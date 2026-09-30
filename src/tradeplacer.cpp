@@ -8,6 +8,7 @@
 #include <memory>
 #include <array>
 #include <ctime>
+#include <cstdlib>
 #include "httplib.h"
 #include "json.hpp"
 #include <curl/curl.h>
@@ -90,7 +91,8 @@ double calculate_present_return(const std::vector<double>& prices) {
     }
 }
 
-const std::string ALPHA_VANTAGE_API_KEY = "F8Y8DSU6J7URM9JO"; // Replace with your real key
+// Read from the ALPHA_VANTAGE_API_KEY environment variable
+const std::string ALPHA_VANTAGE_API_KEY = std::getenv("ALPHA_VANTAGE_API_KEY") ? std::getenv("ALPHA_VANTAGE_API_KEY") : "";
 
 size_t WriteCallback(void* contents, size_t size, size_t nmemb, std::string* userp) {
     userp->append((char*)contents, size * nmemb);

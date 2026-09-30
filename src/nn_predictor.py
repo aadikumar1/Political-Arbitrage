@@ -5,6 +5,7 @@ This script loads the trained arbitrage detection model and uses live Alpha Vant
 to provide real-time predictions for all metadata stocks.
 """
 
+import os
 import sys
 import json
 import numpy as np
@@ -45,8 +46,9 @@ def load_model():
         print(f"Error loading model: {e}", file=sys.stderr)
         return None
 
-def fetch_alpha_vantage_data(symbol, api_key="F8Y8DSU6J7URM9JO"):
+def fetch_alpha_vantage_data(symbol, api_key=None):
     """Fetch live stock data from Alpha Vantage"""
+    api_key = api_key or os.environ.get("ALPHA_VANTAGE_API_KEY", "")
     try:
         url = f"https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol={symbol}&apikey={api_key}&outputsize=compact"
         response = requests.get(url, timeout=10)

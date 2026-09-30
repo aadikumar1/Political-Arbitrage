@@ -1,0 +1,10 @@
+numpy
+pandas
+scipy
+scikit-learn
+yfinance
+matplotlib
+seaborn
+requests
+backtrader  # notebook only
+jupyter     # notebook only
